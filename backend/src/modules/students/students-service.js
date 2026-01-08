@@ -1,5 +1,5 @@
 const { ApiError, sendAccountVerificationEmail } = require("../../utils");
-const { findAllStudents, findStudentDetail, findStudentToSetStatus, addOrUpdateStudent } = require("./students-repository");
+const { findAllStudents, findStudentDetail, findStudentToSetStatus, addOrUpdateStudent, deleteStudent } = require("./students-repository");
 const { findUserById } = require("../../shared/repository");
 
 const checkStudentId = async (id) => {
@@ -27,6 +27,12 @@ const getStudentDetail = async (id) => {
     }
 
     return student;
+}
+
+const removeStudent = async (id) => {
+    await checkStudentId(id);
+    await deleteStudent(id);
+    return id;
 }
 
 const addNewStudent = async (payload) => {
@@ -75,4 +81,5 @@ module.exports = {
     addNewStudent,
     setStudentStatus,
     updateStudent,
+    removeStudent,
 };
