@@ -839,3 +839,13 @@ BEGIN
     ORDER BY t1.created_dt DESC;
 END;
 $BODY$;
+
+
+ALTER TABLE user_profiles
+    DROP CONSTRAINT user_profiles_user_id_fkey;
+
+ALTER TABLE user_profiles
+    ADD CONSTRAINT user_profiles_user_id_fkey
+        FOREIGN KEY (user_id)
+            REFERENCES users(id)
+            ON DELETE CASCADE;
